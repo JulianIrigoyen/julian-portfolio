@@ -139,11 +139,12 @@ export const CAREER = [
     "role": "Founder & Principal Engineer",
     "note": "Cofounded with Dmitry Sabanin and Emiliano Migliorata. Own products in fintech and quantitative trading; cofounding engineering for other founders.",
     "now": true,
-    "dates": "Mar 2026 — Present",
-    "location": "Buenos Aires, Argentina — Remote",
+    "dates": "Jan 2026 — Present",
+    "location": "Buenos Aires, Argentina",
     "highlights": [
-      "Building a systematic trading operation on an Erlang platform powered by agents, using our own capital.",
-      "DJINN, an open-source agentic workflow platform — in continuous development since January 2026 and running unattended on a cloud VM since June, reachable through Slack, supervised by pm2 and trusted with real infrastructure: watchdogs, nightly digests, incident detection and a knowledge store it maintains itself.",
+      "Building a systematic trading operation on a Rust platform powered by agents, using our own capital.",
+      "DJINN, an agentic workflow platform on the Claude Agent SDK — in continuous development since January 2026 and running unattended on a cloud VM since June, reachable through Slack, supervised by pm2 and trusted with real infrastructure: watchdogs, nightly digests, incident detection and a knowledge store it maintains itself.",
+      "Runs a team of parallel AI coding agents (Claude Code, Codex) across several repos, with one orchestrator merging behind CI.",
       "Around fifty purpose-built ops scripts, each runnable dry, each reporting to Slack; per-repo deploy keys scope exactly what the agent is allowed to touch."
     ],
     "context": null
@@ -442,17 +443,6 @@ export const WORKS: {
       { k: "checkpoints", v: "7" },
       { k: "heightmap", v: "505 × 505" },
     ],
-  },
-  {
-    id: "sniper",
-    name: "Solana Sniper",
-    status: "research",
-    href: null,
-    one: "Watches Raydium for tokens before they are listed anywhere useful.",
-    detail:
-      "A Rust service that subscribes to logs mentioning Raydium, filters initialize2 events, pulls the mint out of the transaction and fetches its metadata. It also profiles holder distribution for a given SPL address, which is the cheapest way to tell a launch from a rug. Diesel migrations, Dockerised.",
-    stack: ["Rust", "Diesel", "PostgreSQL", "Docker", "Solana RPC", "Raydium"],
-    facts: [{ k: "trigger", v: "initialize2" }],
   },
   {
     id: "jtreks",

@@ -1,24 +1,55 @@
-import json, html
+import json, html, os  # json kept for older callers
 E = html.escape
-src = json.load(open("/Users/iri369/code/30+/hermes-thrice/clients/julianmirigoyen/resume.json"))
+# Skills and languages used to come from resume.json on ogmac. They live here now,
+# so the CV builds on any machine.
+src = {
+  "skills": [
+    {"name": "AI / LLM", "keywords": ["Claude API and Agent SDK", "tool use", "multi-agent orchestration (Claude Code, Codex)", "agent memory and retrieval", "prompt caching", "model cost control"]},
+    {"name": "Languages", "keywords": ["Scala", "TypeScript", "Java", "Go", "Rust", "Python", "C#"]},
+    {"name": "Frameworks & Libraries", "keywords": ["Akka", "Play Framework", "NestJS", "Spring", "Spring Boot", "Django", "React"]},
+    {"name": "Infrastructure & DevOps", "keywords": ["Kubernetes", "Helm", "ArgoCD", "Docker", "GitHub Actions", "AWS Cognito", "CI/CD"]},
+    {"name": "Databases", "keywords": ["SQL", "PostgreSQL", "MongoDB", "Neo4J", "DynamoDB", "Firebase", "MariaDB"]},
+    {"name": "Practices & Patterns", "keywords": ["Domain-Driven Design", "Test-Driven Development", "Event-Driven Architecture", "Actor Model", "Microservices", "Agile/SCRUM"]},
+  ],
+  "languages": [{"language": "English", "fluency": "Bilingual"}, {"language": "Spanish", "fluency": "Native"}],
+}
 
 SUMMARY = ("Senior engineer, eight years building distributed systems and platforms in Scala/Akka, "
            "Rust, Java, TypeScript and Go — and two years building autonomous AI agent systems that "
            "run in production. Founded Supersolid in 2026 and still ship as principal engineer on it. "
            "Backend, platform and DevOps; comfortable owning a system from design through to the "
-           "on-call that follows.")
+           "on-call that follows. Earlier, built microservices for Disney through Globant.")
 
+TITLE = "Senior Software Engineer — AI Agent Systems, Distributed Systems &amp; Platform"
+# CV_VARIANT=trading: the same CV, led by the Rust and trading work.
+if os.environ.get("CV_VARIANT") == "trading":
+    TITLE = "Senior Software Engineer — Rust, Trading Systems &amp; Distributed Platforms"
+    SUMMARY = ("Senior engineer, eight years building distributed systems in Rust, Scala/Akka, Java, "
+               "TypeScript and Go. Cofounded Supersolid in 2026 and built its Rust trading engine: our "
+               "strategies run live against exchange order books on our own capital, with hard risk caps "
+               "enforced in code. Earlier: portfolio-management APIs for IHS Markit, payments and "
+               "compliance systems at TrueML, and a Layer 1 blockchain on the actor model.")
+# CV_VARIANT=ai: the same CV, led by agents in production plus data security and
+# compliance work. Made for AI and data-security firms (BigID, Nov 2026).
+if os.environ.get("CV_VARIANT") == "ai":
+    TITLE = "Senior Software Engineer — AI Agents in Production, Data &amp; Platform Security"
+    SUMMARY = ("Senior engineer, eight years building distributed systems and platforms in Scala/Akka, "
+               "Java, TypeScript, Rust and Go, and two years building AI agent systems that run "
+               "unattended in production. Built DJINN, an agent platform on the Claude Agent SDK with "
+               "its own memory and retrieval. At TrueML: the company-wide authorization platform on AWS "
+               "Cognito, a compliance monitoring system and a workflow-engine migration that saved $200k. "
+               "I own systems from design to on-call.")
 ROLES = [
-  dict(co="Supersolid", role="Founder & Principal Engineer", when="Mar 2026 — present",
-       loc="Buenos Aires · Remote",
-       bul=["Cofounded with Dmitry Sabanin and Emiliano Migliorata. Own products in fintech and quantitative trading; cofounding engineering for other founders.",
-            "A Rust engine running strategies against live order books, on our own capital.",
-            "DJINN, an open-source agentic workflow platform — in continuous development since January 2026 and running unattended on a cloud VM since June, reachable through Slack, supervised by pm2 and trusted with real infrastructure: watchdogs, nightly digests, incident detection and a knowledge store it maintains itself."]),
+  dict(co="Supersolid", role="Founder & Principal Engineer", when="Jan 2026 — present",
+       loc="Buenos Aires",
+       bul=["Cofounded with two partners. Own products in fintech and quantitative trading; cofounding engineering for other founders.",
+            "Built a Rust trading engine; our strategies run live against exchange order books on our own capital, with hard risk caps enforced in code.",
+            "DJINN, an agentic workflow platform on the Claude Agent SDK, running unattended on a cloud VM since June 2026: reachable through Slack, trusted with watchdogs, nightly digests, incident detection and a knowledge store it maintains itself.",
+            "Runs a team of parallel AI coding agents (Claude Code, Codex) across several repos, with one orchestrator merging behind CI."]),
 
   dict(co="TrueML", role="Senior Software Engineer II", when="Mar 2025 — Aug 2026",
        loc="United States · Remote", team="Agentic workflows team", note="promoted from Senior Software Engineer",
-       bul=["On the agentic workflows team throughout — automating collections workflows end to end.",
-            "Designed and shipped the authorization platform on AWS Cognito — adopted by the legacy estate and built into new applications and services across the company.",
+       bul=["Designed and shipped the authorization platform on AWS Cognito — adopted by the legacy estate and built into new applications and services across the company.",
             "Led the workflow engine migration from Camunda to Netflix Conductor, <b>saving $200k</b>.",
             "Built the bankruptcy monitoring system for collections compliance. The failure mode there was regulatory exposure, not cost.",
             "Designed the collector shim bridging the legacy estate to One True Platform, the next-generation system.",
@@ -41,22 +72,18 @@ ROLES = [
 
   dict(co="Alma Fintech", role="Full-stack Developer — React & Scala", when="Jan 2021 — Sep 2021",
        loc="Buenos Aires",
-       bul=["Daruma, an electronic wallet, end to end — design, front end, back end and QA — working directly with the client to define each feature.",
-            "Maintained legacy code and carried production support."]),
+       bul=["Daruma, an electronic wallet, end to end — design, front end, back end and QA — working directly with the client to define each feature."]),
 
   dict(co="Tiendanube", role="Backend Developer — Scala & Akka", when="Sep 2020 — Jan 2021",
        loc="Argentina",
        bul=["Refactored the <b>orders system</b> — the critical bottleneck every other service depended on — at pace, in a genuinely agile team.",
-            "Reactive microservices on the actor model for Latin America's largest e-commerce platform: Akka Typed, Persistence, Projection, Streams and Cluster Sharding.",
-            "Domain-driven design and TDD enforced throughout."]),
+            "Reactive microservices on the actor model for Latin America's largest e-commerce platform: Akka Typed, Persistence, Projection, Streams and Cluster Sharding."]),
 
   dict(co="intive", role="Scala Developer", when="Oct 2019 — Sep 2020", loc="Buenos Aires",
-       bul=["Mosaic Energy account: service development and quality assurance in Scala and Java 8.",
-            "Feature definition, code maintenance, QA, and production troubleshooting."]),
+       bul=["Mosaic Energy account: service development and quality assurance in Scala and Java 8."]),
 
   dict(co="Globant", role="Java Developer", when="Feb 2019 — Sep 2019", loc="Buenos Aires",
-       bul=["Disney account: microservice development in Java 8, Spring, Spring Boot and Spring Integration, on MariaDB and DynamoDB.",
-            "Robotic process automation and web automation with Selenium."]),
+       bul=["Disney account: microservice development in Java 8, Spring, Spring Boot and Spring Integration, on MariaDB and DynamoDB."]),
 ]
 
 def row(k, body, cls=""):
@@ -98,7 +125,7 @@ langs = ", ".join(f'{E(l.get("language",""))} ({E(l.get("fluency",""))})'
 
 CONTACT = ["julian@supersolid.co", "+54 9 11 3663 9160", "julianmirigoyen.online",
            "github.com/JulianIrigoyen", "linkedin.com/in/julianirigoyen",
-           "Buenos Aires · Remote US / EU"]
+           "Buenos Aires, Argentina"]
 contact = '<li class="sep">·</li>'.join(f"<li>{E(c)}</li>" for c in CONTACT)
 
 def head(t):
@@ -174,7 +201,7 @@ b{{font-weight:600;color:var(--ink)}}
 
 <header>
   <h1>Julian Irigoyen</h1>
-  <p class="title">Senior Software Engineer — Distributed Systems, Platform &amp; AI Agent Infrastructure</p>
+  <p class="title">{TITLE}</p>
   <ul class="contact">{contact}</ul>
   <div class="bar"></div>
 </header>
@@ -183,7 +210,8 @@ b{{font-weight:600;color:var(--ink)}}
 {head("Skills")}{skills}
 {head("Education")}{edu}
 <div class="row foot"><div class="k"></div><div class="v"><i></i>
-Languages: {langs} &nbsp;·&nbsp; Every project listed here is running.</div></div>
+Languages: {langs}</div></div>
 """
-open("/tmp/cv.html", "w").write(doc)
+import os
+open(os.environ.get("CV_OUT", "/tmp/cv.html"), "w").write(doc)
 print(f"built: {len(ROLES)} roles, {len(doc)} bytes")

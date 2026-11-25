@@ -41,7 +41,7 @@ export default function Career() {
         </p>
         <p>
           I&apos;m heavily involved in the fintech space, with past and ongoing
-          projects in Web3 and blockchain — Solidity and Solana.
+          projects in trading systems and blockchain.
         </p>
       </div>
 

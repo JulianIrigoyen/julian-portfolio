@@ -1,4 +1,4 @@
-import Portfolio from "./portfolio/Portfolio";
+import Home from "./home/Home";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,6 +11,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
-  return <Portfolio />;
+export default function Page() {
+  return <Home />;
 }

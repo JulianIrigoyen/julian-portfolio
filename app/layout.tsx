@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import Analytics from "./analytics/Analytics";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Archivo, Geist, Geist_Mono, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import "./scrollcraft.css";
 import "./theme.css";
@@ -11,6 +11,10 @@ const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
+
+// Geist + Geist Mono: the Shipwright type pair, used by the editorial portfolio at /.
+const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -40,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${mono.variable} antialiased`}
+      className={`${archivo.variable} ${mono.variable} ${geist.variable} ${geistMono.variable} antialiased`}
     >
       <head>
         {/* Applies the reader's stored choice before first paint. Without it
