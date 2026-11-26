@@ -382,17 +382,6 @@ export const WORKS: {
     ],
   },
   {
-    id: "luxy",
-    name: "Luxey",
-    status: "live",
-    href: "https://luxey.vercel.app",
-    one: "Concierge for Ibiza, through WhatsApp.",
-    detail:
-      "A WhatsApp agent takes a request in plain language — a table, a boat, a villa — and turns it into something bookable, with checkout attached. Ships alongside an ads generator and a catalogue system.",
-    stack: ["React", "WhatsApp API", "Stripe", "Vercel"],
-    facts: [{ k: "intake", v: "free-form" }],
-  },
-  {
     id: "outflow",
     name: "Outflow",
     status: "live",

@@ -93,17 +93,6 @@ const NOW: Card[] = [
     noShot: "iOS · on the App Store",
     line: "A social marketplace for the sea: a live chart of boats, chat between guests, captains and providers, and a marketplace underneath it. Live in the App Store.",
   },
-  {
-    n: "05",
-    name: "Luxy",
-    slug: "luxy",
-    href: "https://www.ibizaluxy.online/",
-    kicker: "concierge, ibiza",
-    state: "live",
-    status: "live · ibizaluxy.online",
-    cta: "Plan a trip",
-    line: "A concierge for Ibiza. A WhatsApp agent takes a request in plain language — a table, a boat, a villa — and turns it into something bookable, with checkout attached. Complementary to Keonda. Webapp live.",
-  },
 ];
 
 /* Client work that has been running for a while. Same rail, behind a
