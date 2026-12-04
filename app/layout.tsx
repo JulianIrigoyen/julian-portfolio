@@ -23,6 +23,10 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
+  // Absolute URLs for the share image (app/opengraph-image.jpg, a 1200x630
+  // capture of the hero). Shares showed no picture before Dec 2026.
+  metadataBase: new URL("https://julianmirigoyen.online"),
+  twitter: { card: "summary_large_image" },
   title: "Julian Irigoyen — I love a good challenge",
   description:
     "A 31-year-old engineer from Argentina. Backend, full-stack, DevOps, and AI engineering work for large corporations, small businesses, startups, and product companies.",

@@ -5,6 +5,12 @@ session belong in [`README.md`](README.md); this file is the log.
 
 ---
 
+## [2026-12-04] Share image
+
+- Every page now has an og:image and a large Twitter card:
+  `app/opengraph-image.jpg`, a 1200x630 capture of the hero (name formed,
+  menus hidden). Shares showed no picture before. No copy changed.
+
 ## [2026-09-21] Every project description is Julian's again
 
 The redesign session had rewritten all sixteen project descriptions. They are now
